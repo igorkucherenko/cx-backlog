@@ -438,6 +438,10 @@ table.bl{width:100%;border-collapse:collapse}
 .wadd svg{width:14px;height:14px}
 /* таблица */
 table.mtab{min-width:1880px}
+.mscr{max-height:calc(100vh - 150px);overflow:auto;border-top:1px solid var(--line)}
+.mscr .mtab th{border-top:0}
+.mtab tr[data-crm] td:first-child,.mtab th:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:inset -1px 0 0 var(--line)}
+.mtab th:first-child{z-index:3}.mtab tr[data-crm]:hover td:first-child{background:var(--hov)}
 .mtab th{font-size:11.5px;padding:10px 8px}.mtab td{padding:9px 8px;font-size:13px;vertical-align:top}
 .mtab td.ctr,.mtab th.ctr{text-align:center}
 .mtab tbody tr:hover td{filter:brightness(.98)}
@@ -1244,7 +1248,7 @@ function linksHtml(t,max){const u=urlsIn(t);if(!u.length)return t?`<span class="
 let mLim=300,mLimKey='';
 function mTableHtml(){
   const list=mFiltered();const key=[MF.scope,MF.ch,MF.kind,MF.owner,MF.legal,MF.hi,MF.st,MF.q,ymd(mMonth)].join('|');if(key!==mLimKey){mLimKey=key;mLim=300}const all=list.length;if(!list.length)return`<div class="empty"><div class="disp">Ничего не найдено</div>Измените период, поиск или фильтры</div>`;
-  let h=`<div class="scroll"><table class="bl mtab"><thead><tr>${MCOLS.map(([n,t,c])=>`<th class="${c||''}"${t?` title="${t}"`:''}>${n}</th>`).join('')}</tr></thead><tbody>`;let wk='';
+  let h=`<div class="scroll mscr"><table class="bl mtab"><thead><tr>${MCOLS.map(([n,t,c])=>`<th class="${c||''}"${t?` title="${t}"`:''}>${n}</th>`).join('')}</tr></thead><tbody>`;let wk='';
   const wkCount={};list.forEach(x=>{const dd=pd(x.date);const w=dd.getFullYear()+'-'+wnum(dd);(wkCount[w]=wkCount[w]||[]).push(x)});
   list.slice(0,mLim).forEach(r=>{const d=pd(r.date),w=d.getFullYear()+'-'+wnum(d);
     if(w!==wk){wk=w;const same=wkCount[w];const a=pd(same[0].date),b=pd(same[same.length-1].date);
@@ -1262,7 +1266,7 @@ function mTableHtml(){
       `<td class="ctr"${hlA(r,'Q')}>${tgB(r,'agree','','Согласовано')}</td><td class="ctr"${hlA(r,'R')}>${tgB(r,'prep','','Подготовлено')}</td><td class="ctr"${hlA(r,'S')}>${tgB(r,'sent','g','Отправлено')}</td>`+
       `<td${hlA(r,'T')}>${r.owner?`<span class="who">${mav(r.owner)}${esc(r.owner)}</span>`:''}</td>`+
       `<td class="c-sms"${hlA(r,'U')}>${r.sms?`<div>${esc(r.sms)}</div><small>${smsLen} ${pl(smsLen,['символ','символа','символов'])}</small>`:''}</td></tr>`});
-  return h+`</tbody></table></div>${all>mLim?`<div style="text-align:center;padding:14px"><button class="btn" id="m-more">Показать ещё ${Math.min(300,all-mLim)} из ${all-mLim}</button></div>`:''}<div class="foot"><span>${all>mLim?`Показано ${mLim} из ${all}`:`Показано ${all} ${pl(all,RS)}`}</span><span>Кружки в таблице можно отмечать сразу, без открытия карточки</span></div>`;
+  return h+`</tbody></table></div>${all>mLim?`<div style="text-align:center;padding:14px"><button class="btn" id="m-more">Показать ещё ${Math.min(300,all-mLim)} из ${all-mLim}</button></div>`:''}<div class="foot"><span>${all>mLim?`Показано ${mLim} из ${all}`:`Показано ${all} ${pl(all,RS)}`}</span><span>Листать вбок: Shift + колёсико мыши или полоса прокрутки внизу таблицы</span></div>`;
 }
 
 /* ---------- события страницы ---------- */
